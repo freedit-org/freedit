@@ -296,10 +296,10 @@ pub(crate) async fn upload_post(
                     let mut dyn_img = ImageReader::new(std::io::Cursor::new(&data))
                         .with_guessed_format()?
                         .decode()?;
-                    if let Some(ori) = orientation {
-                        if ori != Orientation::NoTransforms {
-                            dyn_img.apply_orientation(ori)
-                        }
+                    if let Some(ori) = orientation
+                        && ori != Orientation::NoTransforms
+                    {
+                        dyn_img.apply_orientation(ori)
                     }
                     let mut writer = Vec::new();
                     let mut encoder = JpegEncoder::new_with_quality(&mut writer, quality);
