@@ -26,6 +26,8 @@ use whichlang::detect_language;
 
 use crate::{DB, config::CONFIG, error::AppError};
 
+const MAX_SEARCH_OFFSET: usize = 10_000;
+
 use super::{
     Claim, Comment, InnType, Item, Post, PostStatus, SiteConfig, Solo, SoloType, User,
     db_utils::{get_one, u8_slice_to_u32, u32_to_ivec},
@@ -69,7 +71,7 @@ pub(crate) async fn search(
     let site_config = SiteConfig::get(&DB)?;
     let claim = cookie.and_then(|cookie| Claim::get(&DB, &cookie, &site_config));
 
-    let offset = input.offset.unwrap_or_default();
+    let offset = input.offset.unwrap_or_default().min(MAX_SEARCH_OFFSET);
     let search = input.search.trim();
 
     let mut query = search.to_owned();

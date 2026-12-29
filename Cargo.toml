@@ -35,7 +35,7 @@ image = { version = "0.25", default-features = false, features = [
 include_dir = "0.7.4"
 indexmap = "2"
 infer = "0.22.0"
-jieba-rs = "0.11"
+jieba-rs = "0.12"
 jiff = { version = "1", default-features = false, features = ["std"] }
 latex2mathml = "0.2.3"
 nanoid = "0.5.0"
@@ -51,7 +51,7 @@ reqwest = { version = "0.13", default-features = false, features = [
 ] }
 ring = { version = "0.17", default-features = false }
 rss = { version = "2", default-features = false }
-rust-stemmers = "1.2.0"
+rust-stemmers = "2"
 rustls = { version = "0.23", default-features = false, features = [
     "std",
     "tls12",
@@ -84,7 +84,7 @@ validator = { version = "0.21.0", features = ["derive"] }
 whichlang = "0.1.1"
 
 [target.'cfg(not(target_os = "windows"))'.dependencies]
-tikv-jemallocator = "0.7"
+tikv-jemallocator = "0.8"
 
 [profile.release]
 lto = "fat"

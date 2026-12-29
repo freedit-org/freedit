@@ -718,7 +718,8 @@ pub(super) async fn update(
         }
         Err(_) => match atom_syndication::Feed::read_from(&content[..]) {
             Ok(atom) => {
-                for entry in atom.entries.into_iter().take(n) {
+                let entries = atom.entries.into_iter().filter(|e| !e.links.is_empty());
+                for entry in entries.into_iter().take(n) {
                     let source_item: SourceItem = entry.into();
                     let item_id;
                     let item_key = format!("{}{}", url, source_item.link);
